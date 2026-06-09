@@ -1,0 +1,128 @@
+[6/9/2026 6:43 AM] Richard🆙: options: [
+                "A compiler translates the entire source program upfront into an independent machine-language file before execution begins, whereas an interpreter processes and executes code line-by-line at runtime.",
+                "A compiler bypasses syntax validation steps to run code faster, while an interpreter analyzes every token manually.",
+                "A compiler converts low-level assembly language into binary streams, while an interpreter converts 3GL object systems to 4GL structures.",
+                "A compiler executes statements dynamically line-by-line without saving an intermediate machine asset file."
+            ],
+            correct: 0,
+            rational: "Compilers check everything upfront to output a standalone binary asset, while interpreters evaluate and run source lines on the fly at runtime."
+        },
+        {
+            q: "Within the Functional Programming paradigm, what essential criteria must a function meet to be classified as a 'Pure Function'?",
+            options: [
+                "It must return the exact same output value given the same input parameters and produce absolutely zero side effects or external state modifications.",
+                "It must include at least one iterative loop and update external class properties to maximize tracking speed.",
+                "It must modify its input parameters directly in memory to save local heap space allocation blocks.",
+                "It must require a declarative SQL query matrix wrapper to resolve its internal mathematical steps."
+            ],
+            correct: 0,
+            rational: "Pure functions isolate operations completely from external system states, preventing unexpected updates to global memory arrays."
+        },
+        {
+            q: "Examine the following code block which processes a list using Java Streams:<br><code>List&lt;Integer&gt; cleanList = values.stream().filter(v -&gt; v &gt; 50).collect(Collectors.toList());</code><br>Which programming paradigm does this design reflect, and why?",
+            options: [
+                "Declarative paradigm; it focuses on *what* processing logic to achieve (filtering scores above 50) rather than writing step-by-step imperative loops specifying *how* to iterate through indices.",
+                "Imperative paradigm; it forces the hardware register to actively track manual index offsets and memory pointer changes.",
+                "Logic programming paradigm; it requires automated backtracking paths to verify structural constraints.",
+                "1GL paradigm; it compiles direct machine hexadecimal arrays to avoid JVM interpretation checks."
+            ],
+            correct: 0,
+            rational: "Java Streams remove index control parameters, allowing developers to cleanly declare properties rather than managing mechanical loop counts."
+        }
+    ];
+
+    let currentIdx = 0;
+    const userAnswers = new Array(quizData.length).fill(null);
+    const flowContainer = document.getElementById('quiz-flow');
+
+    // Build Quiz UI Elements dynamically
+    quizData.forEach((data, index) => {
+        const card = document.createElement('div');
+        card.className = question-card ${index === 0 ? 'active' : ''};
+        card.id = q-card-${index};
+
+        let optionsHTML = '';
+        data.options.forEach((opt, oIdx) => {
+            optionsHTML += `
+                <li class="option-item" onclick="selectOption(${index}, ${oIdx})">
+                    <input type="radio" name="q-${index}" id="q-${index}-o-${oIdx}" value="${oIdx}" ${userAnswers[index] === oIdx ? 'checked' : ''}>
+                    <label for="q-${index}-o-${oIdx}">${opt}</label>
+                </li>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="question-text">Question ${index + 1}: ${data.q}</div>
+            <ul class="options-list">${optionsHTML}</ul>
+            <div class="feedback" id="feedback-${index}"></div>
+        `;
+        flowContainer.appendChild(card);
+    });
+
+    function updateProgress() {
+[6/9/2026 6:43 AM] Richard🆙: const pct = ((currentIdx) / quizData.length) * 100;
+        document.getElementById('progress').style.width = ${pct}%;
+    }
+
+    function selectOption(qIdx, oIdx) {
+        if (userAnswers[qIdx] !== null) return; // Locks input after first select like an exam
+        userAnswers[qIdx] = oIdx;
+        document.getElementById(`q-${qIdx}-o-${oIdx}`).checked = true;
+
+        const fbBox = document.getElementById(`feedback-${qIdx}`);
+        if (oIdx === quizData[qIdx].correct) {
+            fbBox.className = "feedback correct";
+            fbBox.innerHTML = <strong>Correct!</strong> ${quizData[qIdx].rational};
+        } else {
+            fbBox.className = "feedback wrong";
+            fbBox.innerHTML = <strong>Incorrect Value Selection.</strong> ${quizData[qIdx].rational};
+        }
+        fbBox.style.display = "block";
+    }
+
+    function changeQuestion(dir) {
+        if (userAnswers[currentIdx] === null && dir === 1) {
+            alert("Please pick an option answer selection before proceeding.");
+            return;
+        }
+
+        document.getElementById(`q-card-${currentIdx}`).classList.remove('active');
+        currentIdx += dir;
+
+        if (currentIdx >= quizData.length) {
+            showResults();
+        } else {
+            document.getElementById(`q-card-${currentIdx}`).classList.add('active');
+            document.getElementById('btn-prev').style.visibility = currentIdx > 0 ? 'visible' : 'hidden';
+            if (currentIdx === quizData.length - 1) {
+                document.getElementById('btn-next').innerText = "Finish Mock Exam";
+            } else {
+                document.getElementById('btn-next').innerText = "Next Question";
+            }
+            updateProgress();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-flow').style.display = 'none';
+        document.querySelector('.control-buttons').style.display = 'none';
+        document.getElementById('progress').style.width = 100%;
+        
+        let correctCount = 0;
+        userAnswers.forEach((ans, idx) => {
+            if (ans === quizData[idx].correct) correctCount++;
+        });
+
+        document.getElementById('result-screen').style.display = 'block';
+        document.getElementById('final-score').innerText = ${correctCount} / ${quizData.length};
+        
+        let msg = "";
+        if (correctCount === quizData.length) msg = "Excellent Work! Full grade mastery verified for Dr. B. I. Ayinla's Week 1 constraints.";
+        else if (correctCount >= 7) msg = "Solid performance. Review the rationales on missed paradigm selections before final assessment runs.";
+        else msg = "Requires more slide review. Rerun the definitions focusing on translation and generation parameters.";
+        document.getElementById('grading-commentary').innerText = msg;
+    }
+</script>
+
+</body>
+</html>
